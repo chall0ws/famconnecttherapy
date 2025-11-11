@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FamConnect Therapy Center</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --purple: #9605c5;
+            --blue: #29abde;
+            --white: #ffffff;
+            --dark: #1a1a2e;
+            --light-gray: #f5f5f5;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--white);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Enhanced Animations */
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-30px) scale(1.05); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 5%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            animation: slideDown 0.5s ease;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo img {
+            height: 120px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--purple);
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--purple), var(--blue));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(150, 5, 197, 0.05), rgba(41, 171, 222, 0.05));
+            padding: 8rem 5% 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(150, 5, 197, 0.15), transparent);
+            border-radius: 50%;
+            top: -200px;
+            right: -200px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(41, 171, 222, 0.15), transparent);
+            border-radius: 50%;
+            bottom: -150px;
+            left: -150px;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 2rem;
+            opacity: 0.8;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease 0.6s backwards;
+            box-shadow: 0 10px 30px rgba(150, 5, 197, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(150, 5, 197, 0.4);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--dark);
+            opacity: 0.7;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+
+        /* Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(150, 5, 197, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(150, 5, 197, 0.05), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(150, 5, 197, 0.2);
+            border-color: var(--purple);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 10px 30px rgba(150, 5, 197, 0.3);
+        }
+
+        .card h3 {
+            color: var(--purple);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover h3 {
+            transform: translateX(5px);
+        }
+
+        .card p {
+            color: var(--dark);
+            opacity: 0.8;
+            line-height: 1.8;
+        }
+
+        .card ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .card li:hover {
+            padding-left: 2rem;
+            color: var(--purple);
+        }
+
+        .card li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--blue);
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .card li:hover::before {
+            transform: translateX(5px);
+        }
+
+        /* Image Sections */
+        .image-section {
+            margin: 5rem 0;
+            padding: 4rem 5%;
+            background: linear-gradient(135deg, rgba(150, 5, 197, 0.03), rgba(41, 171, 222, 0.03));
+            border-radius: 30px;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .image-card {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            background: var(--white);
+            animation: scaleIn 0.6s ease;
+        }
+
+        .image-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(150, 5, 197, 0.2);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-caption {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .image-caption h4 {
+            color: var(--purple);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .image-caption p {
+            color: var(--dark);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            padding: 5rem 5%;
+            margin: 5rem 0;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            top: -200px;
+            right: -100px;
+            animation: float 10s ease-in-out infinite;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-item {
+            text-align: center;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Team Section */
+        .team-section {
+            padding: 5rem 5%;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .team-card {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            animation: scaleIn 0.6s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(150, 5, 197, 0.2);
+        }
+
+        .team-image {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, rgba(150, 5, 197, 0.2), rgba(41, 171, 222, 0.2));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            transition: all 0.4s ease;
+        }
+
+        .team-card:hover .team-image {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(150, 5, 197, 0.3);
+        }
+
+        .team-name {
+            color: var(--purple);
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-role {
+            color: var(--dark);
+            opacity: 0.7;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .team-bio {
+            color: var(--dark);
+            opacity: 0.8;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            background: linear-gradient(135deg, rgba(150, 5, 197, 0.03), rgba(41, 171, 222, 0.03));
+            padding: 4rem 5%;
+            margin: 3rem 0;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .benefits::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(150, 5, 197, 0.1), transparent);
+            border-radius: 50%;
+            top: -200px;
+            left: -200px;
+            animation: float 7s ease-in-out infinite;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .benefit-card {
+            text-align: center;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 2rem;
+            transition: all 0.4s ease;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .benefit-card:hover .benefit-icon {
+            transform: scale(1.15) rotate(10deg);
+            box-shadow: 0 15px 40px rgba(150, 5, 197, 0.4);
+        }
+
+        /* Blog Section */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .blog-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            animation: scaleIn 0.6s ease;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(150, 5, 197, 0.2);
+        }
+
+        .blog-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, rgba(150, 5, 197, 0.1), rgba(41, 171, 222, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .blog-content {
+            padding: 2rem;
+        }
+
+        .blog-date {
+            color: var(--blue);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-title {
+            color: var(--purple);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .blog-excerpt {
+            color: var(--dark);
+            opacity: 0.8;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .read-more {
+            color: var(--purple);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .read-more:hover {
+            color: var(--blue);
+            transform: translateX(5px);
+            display: inline-block;
+        }
+
+        /* Contact Form */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            animation: fadeInLeft 0.8s ease;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--light-gray);
+            border-radius: 15px;
+            transition: all 0.4s ease;
+        }
+
+        .contact-item:hover {
+            background: linear-gradient(135deg, rgba(150, 5, 197, 0.08), rgba(41, 171, 222, 0.08));
+            transform: translateX(15px);
+            box-shadow: 0 10px 30px rgba(150, 5, 197, 0.1);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* color: var(--white); */
+            flex-shrink: 0;
+            font-size: 2rem;
+            margin-right: 1rem;
+            color: #f5f3f3;
+            transition: color 0.3s ease;
+        }
+
+        .contact-icon .fa-whatsapp:hover {
+            color: #25D366;
+            }
+
+        .contact-icon .fa-facebook:hover {
+            color: #1877F2;
+            }
+
+        .contact-item a {
+            text-decoration: none;
+        }
+
+
+        .contact-item:hover .contact-icon {
+            transform: rotate(360deg) scale(1.1);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            animation: fadeInRight 0.8s ease;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        input, textarea, select {
+            padding: 1rem;
+            border: 2px solid rgba(150, 5, 197, 0.1);
+            border-radius: 10px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--purple);
+            box-shadow: 0 0 0 3px rgba(150, 5, 197, 0.1);
+            transform: translateY(-2px);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        button[type="submit"] {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(150, 5, 197, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button[type="submit"]::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        button[type="submit"]:hover::before {
+            left: 100%;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(150, 5, 197, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            color: var(--white);
+            text-align: center;
+            padding: 3rem 5%;
+            margin-top: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            bottom: -150px;
+            right: -100px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        footer p {
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Page Switching */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .tagline {
+                font-size: 1.2rem;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">
+                <img src="images/logo-image.jpg" alt="FamConnect Therapy Center">
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                <li><a href="#" class="nav-link" data-page="services">Services</a></li>
+                <li><a href="#" class="nav-link" data-page="about">About</a></li>
+                <li><a href="#" class="nav-link" data-page="gallery">Gallery</a></li>
+                <li><a href="#" class="nav-link" data-page="blog">Blog</a></li>
+                <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div class="page active" id="home">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Healing Hearts, Inspiring Individuals</h1>
+                <p class="tagline">Professional Mental Health Services Since 2022</p>
+                <a href="#" class="cta-button" data-page="services">Explore Our Services</a>
+            </div>
+        </div>
+
+        <section>
+            <h2>Our Heritage</h2>
+            <p class="section-subtitle">Every day we go to work hoping to do two things: Healing hearts and inspiring individuals</p>
+            <div class="card">
+                <p>It has remained true since FamConnect Therapy Center opened in 2022 to date. We are committed to providing innovative mental health services that promote optimum living for diverse clientele across Kenya and beyond.</p>
+            </div>
+        </section>
+
+        <section class="benefits">
+            <h2>Why Choose FamConnect?</h2>
+            <p class="section-subtitle">Our unique selling proposition</p>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">👂</div>
+                    <h3>We Listen Actively</h3>
+                    <p>Your voice matters. We provide a safe, supportive space where you are truly heard and understood.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">📚</div>
+                    <h3>Access to Relevant Information</h3>
+                    <p>Evidence-based solutions grounded in the latest research and best practices in mental health.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">💡</div>
+                    <h3>Innovation</h3>
+                    <p>Cutting-edge approaches that help promote mental health for optimum living to diverse clientele.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <div class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">2022</div>
+                    <div class="stat-label">Established</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Clients Served</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Core Services</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">Professional Associations</div>
+                </div>
+            </div>
+        </div>
+
+        <section>
+            <h2>Our Core Services</h2>
+            <p class="section-subtitle">Comprehensive mental health solutions</p>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">💬</div>
+                    <h3>Counseling</h3>
+                    <p>Individual, couple, child/adolescent, and group therapy services. Professional support for your mental health journey.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎓</div>
+                    <h3>Training</h3>
+                    <p>Psycho-education, transition management, leadership development, and employee wellness programs.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🔬</div>
+                    <h3>Research</h3>
+                    <p>Evidence-based research in gender studies, emerging trends, and qualitative mental health research.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Image Section -->
+        <div class="image-section">
+            <h2>Our Welcoming Environment</h2>
+            <p class="section-subtitle">Professional, warm, and inviting spaces designed for your comfort</p>
+            <div class="image-grid">
+                <div class="image-card">
+                    <img src="images/reception.jpeg" alt="Our Center">
+                    <div class="image-caption">
+                        <h4>Our Office</h4>
+                        <p>Friendly facilities in Bungoma</p>
+                    </div>
+                </div>
+                <div class="image-card">
+                    <img src="images/training2.jpg" alt="Group Sessions">
+                    <div class="image-caption">
+                        <h4>Group Sessions</h4>
+                        <p>Collaborative healing spaces</p>
+                    </div>
+                </div>
+                <div class="image-card">
+                    <img src="images/therapy-rooms.jpg" alt="Therapy Rooms">
+                    <div class="image-caption">
+                        <h4>Private Therapy Rooms</h4>
+                        <p>Comfortable and confidential</p>
+                    </div>
+                </div>
+                <div class="image-card">
+                    <img src="images/virtual-sessions.jpg" alt="Virtual Sessions">
+                    <div class="image-caption">
+                        <h4>Virtual Sessions</h4>
+                        <p>Online counseling available</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Testimonials Section -->
+        <section class="testimonial-section" style="padding: 5rem 5%; background: var(--light-gray);">
+            <h2>What Our Clients Say</h2>
+            <p class="section-subtitle">Real experiences from people we've helped</p>
+            <div class="testimonial-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; margin-top: 3rem;">
+                <div class="testimonial-card" style="background: var(--white); padding: 2.5rem; border-radius: 20px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08); transition: all 0.4s ease; position: relative;">
+                    <div style="position: absolute; top: 20px; left: 20px; font-size: 5rem; color: var(--purple); opacity: 0.1; font-family: Georgia, serif;">"</div>
+                    <p style="font-style: italic; margin-bottom: 1.5rem; line-height: 1.8; position: relative; z-index: 1;">I was diagnosed with general anxiety disorder and severe depression in May 2024. I decided to take a leap of faith and came to FamConnect Therapy Center to seek help. I was referred to a psychiatrist who prescribed medication as I began therapy. I was introduced to cognitive behavioural therapy and trained my mind to think positively and manage stress levels. I learnt the power of journalling and reading books including the Bible on a daily basis. What I like about the FamConnect family is their approach to their clients first as a human being than a patient, and their holistic approach of therapy—body, mind, soul and spirit. This made a difference in my life. FamConnect gave me a new lease of life.</p>
+                    <p style="font-weight: 600; color: var(--purple);">— Pascal, Individual Therapy Client</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SERVICES PAGE -->
+    <div class="page" id="services">
+        <div class="hero" style="min-height: 60vh;">
+            <div class="hero-content">
+                <h1>Our Services</h1>
+                <p class="tagline">Comprehensive mental health solutions</p>
+            </div>
+        </div>
+
+        <section>
+            <h2>Counseling Services</h2>
+            <p class="section-subtitle">Professional therapy for individuals, couples, families, and groups</p>
+            
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">👶</div>
+                    <h3>Child & Adolescent Therapy</h3>
+                    <p>Does your child seem fearful, socially withdrawn or exhibiting negative social behaviors? Today's adolescents face unique challenges ranging from academic anxieties, poor self-image, transition challenges including identity crisis and a variety of societal pressures.</p>
+                    <p style="margin-top: 1rem;">Our therapists offer both children and adolescents at different phases of development a unique opportunity to explore their emotions, build positive self-esteem, work through overwhelming experiences and improve their communication skills.</p>
+                    <p style="margin-top: 1rem; font-weight: 600; color: var(--purple);">We address:</p>
+                    <ul>
+                        <li>Anxiety and Anger</li>
+                        <li>Bullying</li>
+                        <li>Childhood trauma</li>
+                        <li>Coping with parents' separation and divorce</li>
+                        <li>Loss and Grief</li>
+                        <li>Low Self-esteem</li>
+                        <li>Peer Pressure</li>
+                    </ul>
+                    <p style="margin-top: 1rem;"><strong>Session Duration:</strong> 30-45 minutes</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">👤</div>
+                    <h3>Individual Counseling</h3>
+                    <p>Sometimes in life, we grapple with innumerable overwhelming challenges. The overwhelm can make us feel discouraged, less motivated, frustrated or even angry which in turn affects our well-being. <strong>It is OK not to be OK.</strong></p>
+                    <p style="margin-top: 1rem;">At FamConnect, we value your mental wellbeing and offer tailored solutions through counseling sessions that address your specific needs.</p>
+                    <p style="margin-top: 1rem; font-weight: 600; color: var(--purple);">How It Works:</p>
+                    <ul>
+                        <li>Understand the problem or challenge</li>
+                        <li>Identify emotions associated with the problem</li>
+                        <li>Identify underlying patterns</li>
+                        <li>Clarify client's expectations</li>
+                        <li>Develop a treatment plan</li>
+                    </ul>
+                    <p style="margin-top: 1rem; font-weight: 600; color: var(--purple);">We address:</p>
+                    <ul>
+                        <li>Abuse and Addiction</li>
+                        <li>Anxiety and Depression</li>
+                        <li>Emotional dysregulation</li>
+                        <li>Lack of motivation</li>
+                        <li>Loss and Grief</li>
+                        <li>PTSD - Post Traumatic Stress Disorder</li>
+                        <li>Sleep disturbance and Stress</li>
+                        <li>Suicidal ideation (thoughts)</li>
+                        <li>Relationship challenges</li>
+                    </ul>
+                    <p style="margin-top: 1rem;"><strong>Session Duration:</strong> 1 hour</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">💑</div>
+                    <h3>Couple Therapy</h3>
+                    <p>Challenges and complexities have a way of surfacing in relationships and may result in a lot of tension and misunderstandings. We offer a safe space where you can navigate through past hurts and existing challenges.</p>
+                    <p style="margin-top: 1rem;">Our competent therapists will facilitate and guide you through reconciliation process which involves listening to each other and being heard. Through therapy, you will learn how to deal with conflicts in a positive manner as well as how to start building trust and strengthening your emotional bond.</p>
+                    <p style="margin-top: 1rem; font-weight: 600; color: var(--purple);">We address:</p>
+                    <ul>
+                        <li>Addictions</li>
+                        <li>Dealing with unresolved past issues</li>
+                        <li>Infidelity</li>
+                        <li>Parenting</li>
+                        <li>Premarital Counseling</li>
+                        <li>Sex and Intimacy Issues</li>
+                        <li>Managing blended families</li>
+                        <li>Handling finances</li>
+                        <li>Handling in-laws</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">👥</div>
+                    <h3>Group Therapy</h3>
+                    <p>Group therapy involves individuals facing similar challenges, meeting in a group setting, guided by a therapist to explore their common challenges. This setup enables them to get support both from the therapist as well as other group members.</p>
+                    <p style="margin-top: 1rem;">Sharing your struggles and wins with others who understand can be a powerful motivation for healing.</p>
+                    <p style="margin-top: 1rem; font-weight: 600; color: var(--purple);">Available Programs:</p>
+                    <ul>
+                        <li>Alcoholics Anonymous (AA)</li>
+                        <li>Narcotics Anonymous (NA)</li>
+                    </ul>
+                    <p style="margin-top: 1rem;"><strong>Session Duration:</strong> 2 hours</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Counseling Images -->
+        <div class="image-section">
+            <h2>Counseling in Action</h2>
+            <p class="section-subtitle">Compassionate care in comfortable settings</p>
+            <div class="image-grid">
+                <div class="image-card">
+                    <img src="images/individual-sessions.jpg" alt="Individual Sessions">
+                    <div class="image-caption">
+                        <h4>Individual Sessions</h4>
+                        <p>One-on-one personalized care</p>
+                    </div>
+                </div>
+                <div class="image-card">
+                    <img src="images/family-therapy.jpg" alt="Family Therapy">
+                    <div class="image-caption">
+                        <h4>Family Therapy</h4>
+                        <p>Healing relationships together</p>
+                    </div>
+                </div>
+                <div class="image-card">
+                    <img src="images/activities.jpg" alt="Therapeutic Activities">
+                    <div class="image-caption">
+                        <h4>Therapeutic Activities</h4>
+                        <p>Creative healing approaches</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section>
+            <h2>Training Programs</h2>
+            <p class="section-subtitle">Empowering individuals and organizations through education</p>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">🧠</div>
+                    <h3>Psycho-Education</h3>
+                    <p>Our team of seasoned trainers engage students in schools and churches to create awareness as well as empower students in important life skills and Mental Health.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🔄</div>
+                    <h3>Managing Transitions</h3>
+                    <p>Life is not static. We are always moving from one level to another that demands adjustments in life in order to succeed at the new level.</p>
+                    <ul>
+                        <li><strong>College Ready Workshop</strong> - For students who have completed high school and are ready to join college or university</li>
+                        <li><strong>Transitions in Organizations</strong> - Retrenchment and Retirement support</li>
+                        <li><strong>Becoming a Parent</strong> - Parenting wisdom through open forum discussions</li>
+                        <li><strong>Job Seeking after College</strong> - Preparing for job hunting and handling rejections</li>
+                        <li><strong>Empty Nesting</strong> - Adjusting to life after children leave home</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">👔</div>
+                    <h3>Leadership Development</h3>
+                    <p>Build effective leadership skills, emotional intelligence, and resilience for organizational success.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🏢</div>
+                    <h3>Employee Wellness Program</h3>
+                    <p>Comprehensive workplace mental health initiatives designed to enhance productivity, reduce burnout, and create a supportive work environment.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">📖</div>
+                    <h3>Short Courses</h3>
+                    <ul>
+                        <li>Handling Loss and Grief</li>
+                        <li>Basic Counseling Skills for Teachers</li>
+                        <li>Effective Parenting</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Training Images -->
+        <div class="image-section">
+            <h2>Training & Workshops</h2>
+            <p class="section-subtitle">Interactive learning experiences</p>
+            <div class="image-grid">
+                <div class="image-card">
+                    <img src="images/cooperate-training.jpg" alt="Corporate Training">
+                    <div class="image-caption">
+                        <h4>Corporate Training</h4>
+                        <p>Workplace wellness programs</p>
+                    </div>
+                </div>
+                <div class="image-card">
+                    <img src="images/leadership1.jpeg" alt="Leadership Workshops">
+                    <div class="image-caption">
+                        <h4>Leadership Workshops</h4>
+                        <p>Developing effective leaders</p>
+                    </div>
+                </div>
+                <div class="image-card">
+                    <img src="images/group1.jpeg" alt="Skills Training">
+                    <div class="image-caption">
+                        <h4>Skills Training</h4>
+                        <p>Practical hands-on learning</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section>
+            <h2>Research Services</h2>
+            <p class="section-subtitle">Evidence-based solutions grounded in the latest mental health research</p>
+            <div class="card">
+                <div class="card-icon">🔬</div>
+                <h3>Our Research Commitment</h3>
+                <p>At FamConnect Therapy Center, we believe that research is a critical tool for successfully navigating the complex psychological problems we face today. For us to provide evidence-based solutions to real world problems that affect our day to day lives, we are intentional in investing in research.</p>
+                <p style="margin-top: 1rem;">Research provides us with valuable information that helps improve human lives. Our work is grounded in the latest research findings and best practice in Mental Health.</p>
+            </div>
+            <div class="cards-grid" style="margin-top: 2rem;">
+                <div class="card">
+                    <div class="card-icon">⚧️</div>
+                    <h3>Gender Related Studies</h3>
+                    <p>Exploring gender dynamics, equality issues, and their impact on mental health and wellbeing.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📊</div>
+                    <h3>Emerging Trends in Society</h3>
+                    <p>Identifying and addressing new challenges in contemporary mental health.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📝</div>
+                    <h3>Qualitative Research in Mental Health</h3>
+                    <p>In-depth exploration of mental health experiences and outcomes.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div class="page" id="about">
+        <div class="hero" style="min-height: 60vh;">
+            <div class="hero-content">
+                <h1>About FamConnect</h1>
+                <p class="tagline">Healing hearts and inspiring individuals since 2022</p>
+            </div>
+        </div>
+
+        <section>
+            <h2>Who We Are</h2>
+            <p class="section-subtitle">Registered mental health professionals serving Kenya</p>
+            <div class="card">
+                <p>FamConnect Therapy Center is a registered firm in Kenya offering consultancy services in counseling, training, and research. We serve a diverse clientele ranging from individuals and families to private and public sectors.</p>
+                <p style="margin-top: 1rem;"><strong>FamConnect Therapy Center offers innovative services that help promote mental health for optimum living to diverse clientele.</strong></p>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="team-section">
+            <h2>Meet the Leadership Team</h2>
+            <p class="section-subtitle">Experienced professionals dedicated to your mental wellbeing</p>
+            <div class="team-grid">
+                <div class="team-card">
+                    <img src="images/vivian.jpeg" alt="Vivian Machanury" style="width: 150px; height: 150px; margin: 0 auto 1.5rem; border-radius: 50%; object-fit: cover; display: block;">
+                    <div class="team-name">Vivian Machanury</div>
+                    <div class="team-role">Co-Founder & Director / Counseling Psychologist / Addiction Counselor</div>
+                    <p class="team-bio">Registered member KCPA 5673/20. <br> <br> Vivian is an eclectic therapist specialized in working with children, teens and young adults below 25 years. She is also a trainer offering regular customized workshops/seminars to individuals, corporates and public institutions.</p>
+                    <p style="font-size: 0.9rem;">
+                        <a href="mailto:vmachanury@famconnecttherapy.co.ke" style="text-decoration:none; color:var(--blue);">
+                            vmachanury@famconnecttherapy.co.ke
+                        </a>
+                    </p>
+                </div>
+                <div class="team-card">
+                    <img src="images/leonida.jpeg" alt="Dr. Leonida Makila" style="width: 150px; height: 150px; margin: 0 auto 1.5rem; border-radius: 50%; object-fit: cover; display: block;">
+                    <div class="team-name">Dr. Leonida Makila</div>
+                    <div class="team-role">Co-Founder & Director / Licensed Counseling Psychologist / Family Therapist / Certified Mediator and Senior Lecturer at Kibabii University</div>
+                    <p class="team-bio"> Registered member with CPB. <br> <br> Dr. Makila brings extensive experience in family therapy and organizational mental health consultation.</p>
+                    <p style="font-size: 0.9rem;">
+                        <a href="mailto:lmakila@famconnecttherapy.co.ke" style="text-decoration:none; color:var(--blue);">
+                            lmakila@famconnecttherapy.co.ke
+                        </a>
+                    </p>
+
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Professional Affiliations</h2>
+            <p class="section-subtitle">Our commitment to professional excellence</p>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">🏛️</div>
+                    <h3>Counsellors and Psychologist Board (CPB)</h3>
+                    <p>Licensed and registered with the national regulatory body for counseling psychologists in Kenya.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🤝</div>
+                    <h3>Kenya Counseling and Psychological Association (KCPA)</h3>
+                    <p>Active members of the professional association advancing mental health services in Kenya.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- GALLERY PAGE -->
+    <div class="page" id="gallery">
+        <div class="hero" style="min-height: 60vh;">
+            <div class="hero-content">
+                <h1>Photo Gallery</h1>
+                <p class="tagline">A glimpse into our work and environment</p>
+            </div>
+        </div>
+
+        <section class="image-section">
+            <h2>Our Facilities</h2>
+            <p class="section-subtitle">Modern, comfortable spaces for healing</p>
+            <div class="image-grid">
+                <div class="image-card">
+                    <img src="images/reception.jpeg" alt="Our Center">
+                    <div class="image-caption">
+                        <h4>Reception Area</h4>
+                        <p>Welcoming space at Wamunyinyi Building</p>
+                    </div>
+                </div>
+                <div class="image-card">
+                    <img src="images/therapy-rooms.jpg" alt="Therapy Room">
+                    <div class="image-caption">
+                        <h4>Therapy Room</h4>
+                        <p>Private and comfortable settings</p>
+                    </div>
+                </div>
+                <div class="image-card">
+                    <img src="images/group-session.jpg" alt="Group Room">
+                    <div class="image-caption">
+                        <h4>Group Session Space</h4>
+                        <p>Collaborative environments</p>
+                    </div>
+                </div>
+                <div class="image-card">
+                    <img src="images/virtual-sessions.jpg" alt="Virtual Setup">
+                    <div class="image-caption">
+                        <h4>Virtual Sessions</h4>
+                        <p>Online counseling technology</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="image-section">
+            <h2>Our Services in Action</h2>
+            <p class="section-subtitle">Making a difference every day</p>
+            <div class="image-grid">
+                <div class="image-card">
+                    <img src="images/individual-sessions.jpg" alt="Individual Session">
+                    <div class="image-caption">
+                        <h4>Individual Counseling</h4>
+                        <p>One-on-one therapeutic support</p>
+                    </div>
+                </div>
+                <div class="image-card">
+                    <img src="images/family-therapy.jpg" alt="Family Session">
+                    <div class="image-caption">
+                        <h4>Family Therapy</h4>
+                        <p>Building stronger family bonds</p>
+                    </div>
+                </div>
+                <div class="image-card">
+                    <img src="images/activities.jpg" alt="Therapeutic Activities">
+                    <div class="image-caption">
+                        <h4>Therapeutic Activities</h4>
+                        <p>Creative approaches to healing</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="image-section">
+            <h2>Training & Workshops</h2>
+            <p class="section-subtitle">Empowering communities through education</p>
+            <div class="image-grid">
+                <div class="image-card">
+                    <img src="images/training1.jpg" alt="Corporate Training">
+                    <div class="image-caption">
+                        <h4>Teachers Training</h4>
+                        <p>Training teachers on positive discipline in Mt Elgon</p>
+                    </div>
+                </div>
+                <div class="image-card">
+                    <img src="images/training3.jpeg" alt="Leadership Training">
+                    <div class="image-caption">
+                        <h4>Guidance and Counseling</h4>
+                        <p>Guidance and Counseling Teacher Training in Bungoma County</p>
+                    </div>
+                </div>
+                <div class="image-card">
+                    <img src="images/training2.jpg" alt="Skills Workshop">
+                    <div class="image-caption">
+                        <h4>Skills Workshops</h4>
+                        <p>Practical training sessions</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- BLOG PAGE -->
+    <div class="page" id="blog">
+        <div class="hero" style="min-height: 60vh;">
+            <div class="hero-content">
+                <h1>Insights & Stories</h1>
+                <p class="tagline">Mental health perspectives and client experiences</p>
+            </div>
+        </div>
+
+        <section>
+            <h2>Latest Articles</h2>
+            <p class="section-subtitle">Stay informed about mental health and wellness</p>
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <img src="images/school1.jpeg" alt="Mental Health" class="blog-image" style="width: 100%; height: 250px; object-fit: cover; display: block;">
+                    <div class="blog-content">
+                        <p class="blog-date">October 2024</p>
+                        <h3 class="blog-title">Parenting the Other Child</h3>
+                        <p class="blog-excerpt">When I was growing up in the early 70s all the way to early 80s, children were deemed to belong to the community as whole. As a result, all parents had the moral responsibility and liberty to discipline any child they came across whether they knew the child or not as long as there was display of indiscipline on their part. To add insult to injury, the child or children caught misbehaving would then be reported to the parents who would initiate another round of disciplinary action. Children then, had no say in such matters. <br> Why were parents so serious with life? What was the big deal with discipline? When I was growing up, parents took pride in disciplined children. Today, we have many spoilt brats...</p>
+                        <a href="blog1.html" class="read-more">Read More →</a>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <img src="images/group3.jpeg" alt="Mental Health" class="blog-image" style="width: 100%; height: 250px; object-fit: cover; display: block;">
+                    <div class="blog-content">
+                        <p class="blog-date">September 2024</p>
+                        <h3 class="blog-title">A Journey of Healing: Sarah's Story <br>
+                        Not real name (Consent given to share) </h3>
+                        <p class="blog-excerpt">When Sarah first walked into our center, she was struggling with overwhelming anxiety and the aftermath of a difficult relationship. Like many of our clients, she was hesitant about therapy, unsure if it would really help. But after just a few sessions, she began to see changes. Through individual counseling, Sarah learned to identify the root causes of her anxiety and developed healthy coping mechanisms. She discovered that her feelings were valid and that healing is a process, not a destination. Today, Sarah is thriving—she's rebuilt her confidence, established healthy boundaries, and learned to prioritize her mental wellbeing. Her story is just one of many that inspire us daily at FamConnect. It reminds us why we do what we do: healing hearts and inspiring individuals to live their best lives.</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div class="page" id="contact">
+        <div class="hero" style="min-height: 60vh;">
+            <div class="hero-content">
+                <h1>Get In Touch</h1>
+                <p class="tagline">We're here to help. Reach out today.</p>
+            </div>
+        </div>
+
+        <section>
+            <h2>Contact Us</h2>
+            <p class="section-subtitle">Connect with our professional team</p>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+254 716 786346</p>
+                            <p>+254 708 788799</p>
+                            <p style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.8;">Available Monday - Saturday, 8AM - 6PM</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <a href="https://wa.me/254708788799" target="_blank" class="contact-icon" aria-label="Chat on WhatsApp">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                            <div>
+                                <h4>WhatsApp</h4>
+                                <p>+254 708 788799</p>
+                                <p style="margin-top:0.5rem;font-size:0.9rem;opacity:0.8;">
+                                Quick responses for urgent inquiries
+                                </p>
+                            </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <a href="https://web.facebook.com/Familycounselingandpsychologicalsupoortcentre" target="_blank" class="contact-icon" aria-label="Visit Facebook page">
+                            <i class="fa-brands fa-facebook"></i>
+                        </a>
+                        <div>
+                            <h4>Facebook</h4>
+                            <p>FamConnect Therapy Center</p>
+                            <p style="margin-top:0.5rem;font-size:0.9rem;opacity:0.8;">
+                            Updates, news & community
+                            </p>
+                        </div>
+                    </div>
+
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@famconnecttherapy.co.ke</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h4>Location</h4>
+                            <p>Wamunyinyi Building, 2nd Floor</p>
+                            <p>Room 2, Bungoma</p>
+                            <p style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.8;">Easy access with ample parking</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🕐</div>
+                        <div>
+                            <h4>Office Hours</h4>
+                            <p>Monday - Friday: 9:00 AM - 4:00 PM</p>
+                            <p>Saturday: On appointment</p>
+                            <p>Sunday: Closed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+254 XXX XXXXXX">
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Service Interested In *</label>
+                        <select id="service" name="service" required>
+                            <option value="">Select a service</option>
+                            <option value="child">Child & Adolescent Therapy</option>
+                            <option value="individual">Individual Counseling</option>
+                            <option value="couple">Couple Therapy</option>
+                            <option value="group">Group Therapy (AA/NA)</option>
+                            <option value="training">Training Programs</option>
+                            <option value="research">Research Collaboration</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" required placeholder="Tell us about your needs or questions..."></textarea>
+                    </div>
+                    <button type="submit">Send Message</button>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.7; text-align: center;">We typically respond within 24 hours</p>
+                </form>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section>
+            <h2>Frequently Asked Questions</h2>
+            <p class="section-subtitle">Quick answers to common questions</p>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>What is counseling/therapy?</h3>
+                    <p>It is a process where a trained therapist joins forces with a cooperating client and together they explore client's thoughts, feelings and behaviors with the aim of addressing challenges faced to improve client's wellbeing.</p>
+                </div>
+                <div class="card">
+                    <h3>How do I know I need to seek professional help?</h3>
+                    <p>If you are experiencing persistent distress, struggling to cope with challenges, or seeking to improve your relationships and well-being, counseling may be a good option.</p>
+                </div>
+                <div class="card">
+                    <h3>What can I expect during a counseling session?</h3>
+                    <p>A session typically involves a safe and confidential space to explore your concerns. Your therapist will listen to you, ask questions and guide you through strategies and techniques to address challenges presented and help you achieve your goals.</p>
+                </div>
+                <div class="card">
+                    <h3>What should I expect during my first session?</h3>
+                    <p>Introduction, a discussion of your concerns and an assessment of your needs.</p>
+                </div>
+                <div class="card">
+                    <h3>How long is a session?</h3>
+                    <p>The session is 1 hour for an individual, 30-45 minutes for children and teens respectively, and 2 hours for a group.</p>
+                </div>
+                <div class="card">
+                    <h3>How long does counseling take?</h3>
+                    <p>The duration of the counseling session will vary depending on individual needs and goals. It can range from a few sessions to several months.</p>
+                </div>
+                <div class="card">
+                    <h3>Is counseling confidential?</h3>
+                    <p>Yes. Everything discussed is protected by ethical guidelines.</p>
+                </div>
+                <div class="card">
+                    <h3>What if I don't like my therapist?</h3>
+                    <p>It is important that you find a therapist with whom you feel comfortable and a good fit. However, a referral option is available for you if there is no connection. Kindly discuss this with your therapist.</p>
+                </div>
+                <div class="card">
+                    <h3>How do I prepare for my first counseling session?</h3>
+                    <p>Think about what you want to share, write down any questions you have, and be open and truthful with your therapist.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 FamConnect Therapy Center. All rights reserved.</p>
+        <p style="margin-top: 0.5rem; font-size: 1.1rem; font-weight: 600;">Healing Hearts, Inspiring Individuals</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">Wamunyinyi Building, 2nd Floor, Room 2, Bungoma</p>
+        <p style="font-size: 0.9rem;">+254 716 786346 | info@famconnecttherapy.co.ke</p>
+        <p style="margin-top: 1rem; font-size: 0.85rem;">Members of: Counseling Psychology Board (CPB) | Kenya Counseling and Psychological Association (KCPA)</p>
+    </footer>
+
+    <script>
+        // Page Navigation
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page');
+        const ctaButton = document.querySelector('.cta-button');
+
+        function showPage(pageName) {
+            pages.forEach(page => page.classList.remove('active'));
+            navLinks.forEach(link => link.classList.remove('active'));
+            
+            document.getElementById(pageName).classList.add('active');
+            const activeLink = document.querySelector(`[data-page="${pageName}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageName = link.getAttribute('data-page');
+                showPage(pageName);
+            });
+        });
+
+        if (ctaButton) {
+            ctaButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageName = ctaButton.getAttribute('data-page');
+                showPage(pageName);
+            });
+        }
+
+        // Form Handling
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const submitButton = contactForm.querySelector('button[type="submit"]');
+                const originalText = submitButton.textContent;
+                submitButton.textContent = 'Sending...';
+                submitButton.style.transform = 'scale(0.95)';
+                
+                setTimeout(() => {
+                    submitButton.textContent = '✓ Message Sent!';
+                    submitButton.style.background = 'linear-gradient(135deg, #28a745, #20c997)';
+                    
+                    setTimeout(() => {
+                        alert('Thank you for your message! We will get back to you within 24 hours.');
+                        contactForm.reset();
+                        submitButton.textContent = originalText;
+                        submitButton.style.background = '';
+                        submitButton.style.transform = '';
+                    }, 1500);
+                }, 1000);
+            });
+        }
+
+        // Enhanced scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, index * 100);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.card, .benefit-card, .image-card, .team-card, .blog-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Counter animation for stats
+        function animateCounter(element, target, duration = 2000) {
+            const text = element.textContent;
+            if (text === '2022') {
+                element.textContent = '2022';
+                return;
+            }
+            
+            const start = 0;
+            const increment = target / (duration / 16);
+            let current = start;
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + (text.includes('+') ? '+' : '');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + (text.includes('+') ? '+' : '');
+                }
+            }, 16);
+        }
+
+        // Animate stats when they come into view
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers.forEach((stat, index) => {
+                        setTimeout(() => {
+                            const text = stat.textContent;
+                            if (text === '2022') {
+                                stat.textContent = '2022';
+                            } else {
+                                const number = parseInt(text);
+                                if (!isNaN(number)) {
+                                    animateCounter(stat, number);
+                                }
+                            }
+                        }, index * 200);
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+
+        // Add parallax effect to hero sections
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroes = document.querySelectorAll('.hero');
+            
+            heroes.forEach(hero => {
+                if (hero.getBoundingClientRect().top < window.innerHeight) {
+                    hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+                }
+            });
+        });
+
+        // Smooth scroll for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add loading animation on page load
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.5s ease';
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+
+        // Interactive hover effects for cards
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-15px) scale(1.02)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+
+        // Add progress indicator for form fields
+        const formInputs = document.querySelectorAll('input, textarea, select');
+        formInputs.forEach(input => {
+            input.addEventListener('input', () => {
+                if (input.value.length > 0) {
+                    input.style.borderColor = 'var(--blue)';
+                    input.style.background = 'linear-gradient(135deg, rgba(150, 5, 197, 0.02), rgba(41, 171, 222, 0.02))';
+                } else {
+                    input.style.borderColor = '';
+                    input.style.background = '';
+                }
+            });
+        });
+
+        // Preload animations for better performance
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('*').forEach(el => {
+                window.getComputedStyle(el).getPropertyValue('animation');
+            });
+        });
+    </script>
+</body>
+</html>

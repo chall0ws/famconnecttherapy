@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parenting The Other Child - FamConnect Therapy Center</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --purple: #9605c5;
+            --blue: #29abde;
+            --white: #ffffff;
+            --dark: #1a1a2e;
+            --light-gray: #f5f5f5;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--white);
+            color: var(--dark);
+            line-height: 1.8;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 5%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo img {
+            height: 120px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--purple);
+        }
+
+        /* Article Container */
+        .article-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10rem 5% 5rem;
+        }
+
+        .article-header {
+            margin-bottom: 3rem;
+        }
+
+        .article-category {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            color: var(--white);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .article-title {
+            font-size: 3rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .article-meta {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            padding: 1.5rem 0;
+            border-top: 2px solid var(--light-gray);
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .author-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--purple);
+        }
+
+        .author-details h4 {
+            color: var(--purple);
+            font-size: 1.1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .author-details p {
+            color: var(--dark);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        .article-date {
+            color: var(--dark);
+            opacity: 0.6;
+            font-size: 0.95rem;
+        }
+
+        /* Article Cover Image */
+        .article-cover {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin: 3rem 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Article Content */
+        .article-content {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: var(--dark);
+        }
+
+        .article-content h2 {
+            font-size: 2rem;
+            color: var(--purple);
+            margin: 2.5rem 0 1.5rem;
+        }
+
+        .article-content h3 {
+            font-size: 1.5rem;
+            color: var(--blue);
+            margin: 2rem 0 1rem;
+        }
+
+        .article-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .article-content strong {
+            color: var(--purple);
+        }
+
+        .article-content em {
+            font-style: italic;
+            color: var(--blue);
+        }
+
+        .article-content ul {
+            margin: 1.5rem 0;
+            padding-left: 2rem;
+        }
+
+        .article-content li {
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .article-content li::marker {
+            color: var(--purple);
+        }
+
+        .quote-box {
+            background: linear-gradient(135deg, rgba(150, 5, 197, 0.05), rgba(41, 171, 222, 0.05));
+            border-left: 4px solid var(--purple);
+            padding: 2rem;
+            margin: 2.5rem 0;
+            border-radius: 10px;
+            font-style: italic;
+            font-size: 1.15rem;
+        }
+
+        .hashtags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--light-gray);
+        }
+
+        .hashtag {
+            background: var(--light-gray);
+            color: var(--purple);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .hashtag:hover {
+            background: var(--purple);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* Back Button */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 3rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(150, 5, 197, 0.3);
+        }
+
+        .back-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(150, 5, 197, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            color: var(--white);
+            text-align: center;
+            padding: 3rem 5%;
+            margin-top: 5rem;
+        }
+
+        footer p {
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .article-title {
+                font-size: 2rem;
+            }
+
+            .article-cover {
+                height: 300px;
+            }
+
+            .article-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html"><img src="images/logo-image.jpg" alt="FamConnect Therapy Center"></a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#gallery">Gallery</a></li>
+                <li><a href="index.html#blog">Blog</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <article class="article-container">
+        <div class="article-header">
+            <span class="article-category">Parenting & Family</span>
+            <h1 class="article-title">Parenting The Other Child</h1>
+            
+            <div class="article-meta">
+                <div class="author-info">
+                    <img src="images/vivian.jpeg" alt="Vivian Machanury" class="author-image">
+                    <div class="author-details">
+                        <h4>Vivian Machanury</h4>
+                        <p>Counseling Psychologist</p>
+                    </div>
+                </div>
+                <span class="article-date">October 2024</span>
+            </div>
+        </div>
+
+        <img src="images/school1.jpeg" alt="Parenting The Other Child" class="article-cover">
+
+        <div class="article-content">
+            <p>When I was growing up in the early 70s all the way to early 80s, children were deemed to belong to the community as whole. As a result, all parents had the moral responsibility and liberty to discipline any child they came across whether they knew the child or not as long as there was display of indiscipline on their part. To add insult to injury, the child or children caught misbehaving would then be reported to the parents who would initiate another round of disciplinary action. Children then, had no say in such matters.</p>
+
+            <h3>Why were parents so serious with life? What was the big deal with discipline?</h3>
+
+            <p>When I was growing up, parents took pride in disciplined children. Today, we have many spoilt brats whom we as parents have nurtured then go on as adults to pretend to feign tolerance for yet it is killing some of us inside. No wonder we have baby tantrums all over in public places with people either enjoying the spectacle or pretending to. What is parental discipline anyway? Discipline is the process of teaching our children the difference between acceptable and unacceptable behavior. This was done through positive reinforcement, modeling, loving and supportive family (read community) and sometimes punishment.</p>
+
+            <div class="quote-box">
+                "To discipline a child produces wisdom, but a mother is disgraced by an undisciplined child." - Proverbs 29:15
+            </div>
+
+            <p>Even the good book, my all-time favorite the Bible mentions discipline quite a number of times. It further goes to say in Revelation 3:19, <em>'As many as I love, I rebuke and chasten.'</em> Hebrews 12: 5-7, <em>'My son, do not make light of the Lord's discipline, and do not lose heart when he rebukes you, because the Lord disciplines the one he loves, and he chastens everyone he accepts as his son.'</em> My take, if God takes discipline seriously, so should we.</p>
+
+            <h3>My Personal Challenge</h3>
+
+            <p>Last week I found myself feeling challenged with disciplining my nephew. As we are all aware, it is not rare to parent the other child in the African set up. Before the modernization we see today, most of us lived in the same house with our step-siblings, cousins, aunties, uncles and so on. Reasons could range from visiting the city, bonding, poverty, children being orphaned amongst others. Even in today's society we have opportunities of parenting the other child through blended family set ups, adoption amongst others.</p>
+
+            <p>Back to my challenge, although he is an adolescent, he suddenly started displaying unacceptable behavior e.g. being irresponsible by not brushing his shoes, walking in flooded water with school shoes, watching TV 24/7, refusing to do his homework etc. You can imagine, every day we were in conflict for something he did or omitted to do. It wasn't easy, and at some point I even began questioning my parenting skills. Am I being too petty? Am I exhibiting the old school syndrome? Am I expecting too much from him? Could he be experiencing a problem I have overlooked? It was so serious that I decided to see a personal therapist, yeah, you got me right.</p>
+
+            <h3>Should You Discipline Another Parent's Child?</h3>
+
+            <p>Question is, should you discipline another parent's child in this age and generation? Parents out there, how many times do we witness other children abuse and behave aggressively towards each other and we turn a blind eye? After all, my child is not involved, we justify, right? But is it the right thing to do?</p>
+
+            <div class="quote-box">
+                According to psychologist Michele Borba, "A parent is right to step in with another's child, particularly when there are aggression and safety issues. It's not only your right, it's your responsibility."
+            </div>
+
+            <p><strong>A disclaimer:</strong> discipline doesn't mean brutality like the cases we keep hearing in the media in Kenya, where children are excessively beaten, hurt until they seek medication, or are traumatized no! Children have rights which must be respected at all times by all people. The Bible cautions us that as much as discipline is a prerequisite for training towards righteousness, it should come from a place of love.</p>
+
+            <h2>Some Tips I Have Learnt On How To Parent The Other Child</h2>
+
+            <ul>
+                <li>During discipline sessions, use a normal voice to express your displeasure. Give a warning if the misbehavior continues and take disciplinary action.</li>
+
+                <li>I believe it is possible to reason with children by making them understand why they should or should not do a certain thing and what are the consequences. Let them know choices have consequences and they are solely responsible for the choices they make in life.</li>
+
+                <li>Try as much as possible to speak in one voice with the parents of the other child if they are in the picture.</li>
+
+                <li>Don't discipline the other child if the parent is present. Let the parent take the responsibility.</li>
+
+                <li>Be assertive and lay ground rules for your home since you are in charge. This applies if the other child is residing in your house.</li>
+
+                <li>When a behavioral problem(s) present itself you must intervene and nip it in the bud before it is too late. The children will thank you in later years.</li>
+
+                <li>For most African families we have unwritten rules that every member is supposed to know and work with. Personally, I think we need to improve on the communication aspect for better results instead of working on assumptions. Ever wondered why we get shocked with a certain behavior when we exclaim, 'Is that something that one needs to be told! It is common sense'.</li>
+
+                <li>Be careful to treat all children the same in terms of discipline, love and providence. It is doable. Remember the children do not understand why you may want to prioritize anyone your own children's needs over theirs. For example, if you took them in because of poverty ensure they all get their basic needs. If you need to have leisure activities and you feel strained, explain why there is differentiation and offer an acceptable alternative so as not to make them feel left out. Remember the other child may be feeling out of place already without the differentiation, affecting self-esteem which may also result in indiscipline.</li>
+
+                <li>Last but not least, talk to them, find out how their day was, be their friend and open up lines of communication. The more you understand the other child, the easier it is to know how to handle them.</li>
+            </ul>
+
+            <p style="margin-top: 2rem; font-size: 1.15rem;"><strong>Please feel free to share your opinions and experience on the topic.</strong></p>
+
+            <div class="hashtags">
+                <span class="hashtag">#changinglifestyles</span>
+                <span class="hashtag">#dotcomparenting</span>
+                <span class="hashtag">#disciplineforbetterfuture</span>
+                <span class="hashtag">#parentingchallenges</span>
+            </div>
+
+            <a href="index.html#blog" class="back-button">← Back to Home</a>
+        </div>
+    </article>
+
+    <footer>
+        <p>&copy; 2025 FamConnect Therapy Center. All rights reserved.</p>
+        <p style="margin-top: 0.5rem; font-size: 1.1rem; font-weight: 600;">Healing Hearts, Inspiring Individuals</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">Wamunyinyi Building, 2nd Floor, Room 2, Bungoma</p>
+        <p style="font-size: 0.9rem;">+254 716 786346 | info@famconnecttherapy.co.ke</p>
+    </footer>
+</body>
+</html>
